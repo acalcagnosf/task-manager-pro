@@ -3,11 +3,26 @@
 import { useState } from 'react';
 import { Board } from '@/components/kanban/board';
 import { TaskDetailModal } from '@/components/modals/task-detail-modal';
-import { Task } from '@/types';
+import { TaskFormModal } from '@/components/modals/task-form-modal';
+import { Task, TaskStatus } from '@/types';
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
 export default function BoardPage() {
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
+  const [createStatus, setCreateStatus] = useState<TaskStatus>('backlog');
+
+  const handleAddTask = (status: TaskStatus) => {
+    setCreateStatus(status);
+    setIsCreating(true);
+  };
+
+  const handleEditTask = () => {
+    setEditingTask(selectedTask);
+    setSelectedTask(null);
+  };
 
   return (
     <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -27,15 +42,33 @@ export default function BoardPage() {
               Drag and drop tasks to update their status
             </p>
           </div>
+          <Button onClick={() => handleAddTask('backlog')}>
+            + New Task
+          </Button>
         </div>
 
-        <Board onTaskClick={setSelectedTask} />
+        <Board onTaskClick={setSelectedTask} onAddTask={handleAddTask} />
       </div>
 
       {selectedTask && (
         <TaskDetailModal
           task={selectedTask}
           onClose={() => setSelectedTask(null)}
+          onEdit={handleEditTask}
+        />
+      )}
+
+      {isCreating && (
+        <TaskFormModal
+          initialStatus={createStatus}
+          onClose={() => setIsCreating(false)}
+        />
+      )}
+
+      {editingTask && (
+        <TaskFormModal
+          task={editingTask}
+          onClose={() => setEditingTask(null)}
         />
       )}
     </div>

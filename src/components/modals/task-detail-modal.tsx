@@ -11,10 +11,11 @@ import { format } from 'date-fns';
 interface TaskDetailModalProps {
   task: Task;
   onClose: () => void;
+  onEdit?: () => void;
 }
 
-export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
-  const { getOpportunityById, getClientById, updateTask, addComment } = useTaskStore();
+export function TaskDetailModal({ task, onClose, onEdit }: TaskDetailModalProps) {
+  const { getOpportunityById, getClientById, updateTask, addComment, deleteTask } = useTaskStore();
   const [commentText, setCommentText] = useState('');
 
   const opportunity = getOpportunityById(task.opportunityId);
@@ -38,6 +39,13 @@ export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
 
   const handlePriorityChange = (newPriority: TaskPriority) => {
     updateTask(task.id, { priority: newPriority });
+  };
+
+  const handleDelete = () => {
+    if (confirm('Are you sure you want to delete this task?')) {
+      deleteTask(task.id);
+      onClose();
+    }
   };
 
   return (
@@ -257,10 +265,17 @@ export function TaskDetailModal({ task, onClose }: TaskDetailModalProps) {
         </div>
 
         <div className="flex justify-between mt-8 pt-6 border-t border-gray-200">
-          <Button variant="destructive" size="sm">
+          <Button variant="destructive" size="sm" onClick={handleDelete}>
             Delete Task
           </Button>
-          <Button onClick={onClose}>Close</Button>
+          <div className="flex gap-2">
+            {onEdit && (
+              <Button variant="outline" onClick={onEdit}>
+                Edit Task
+              </Button>
+            )}
+            <Button onClick={onClose}>Close</Button>
+          </div>
         </div>
       </div>
     </div>

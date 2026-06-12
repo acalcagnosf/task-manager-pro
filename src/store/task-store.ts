@@ -10,7 +10,9 @@ interface TaskStore {
   selectedTask: Task | null;
 
   setSelectedTask: (task: Task | null) => void;
+  addTask: (taskData: Omit<Task, 'id' | 'comments' | 'createdAt' | 'updatedAt'>) => void;
   updateTask: (id: string, updates: Partial<Task>) => void;
+  deleteTask: (id: string) => void;
   addComment: (taskId: string, comment: { text: string; author: string }) => void;
   updateTaskStatus: (id: string, status: Task['status']) => void;
 
@@ -29,10 +31,27 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
 
   setSelectedTask: (task) => set({ selectedTask: task }),
 
+  addTask: (taskData) => set((state) => ({
+    tasks: [
+      ...state.tasks,
+      {
+        ...taskData,
+        id: `task-${Date.now()}`,
+        comments: [],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+    ],
+  })),
+
   updateTask: (id, updates) => set((state) => ({
     tasks: state.tasks.map((task) =>
       task.id === id ? { ...task, ...updates, updatedAt: new Date() } : task
     ),
+  })),
+
+  deleteTask: (id) => set((state) => ({
+    tasks: state.tasks.filter((task) => task.id !== id),
   })),
 
   addComment: (taskId, comment) => set((state) => ({

@@ -11,9 +11,10 @@ const STATUSES: TaskStatus[] = ['backlog', 'ongoing', 'blocked', 'on_hold', 'don
 
 interface BoardProps {
   onTaskClick: (task: Task) => void;
+  onAddTask: (status: TaskStatus) => void;
 }
 
-export function Board({ onTaskClick }: BoardProps) {
+export function Board({ onTaskClick, onAddTask }: BoardProps) {
   const { tasks, updateTaskStatus } = useTaskStore();
   const [filters, setFilters] = useState<{
     clientId?: string;
@@ -66,6 +67,7 @@ export function Board({ onTaskClick }: BoardProps) {
                 status={status}
                 tasks={statusTasks}
                 onTaskClick={onTaskClick}
+                onAddTask={onAddTask}
               />
             );
           })}
