@@ -2,6 +2,50 @@
 
 All notable changes to Task Manager Pro will be documented in this file.
 
+## [1.2.0] - 2026-06-12
+
+### ✨ Added
+- **Clients Page**: Nueva página dedicada a gestión de clientes
+- **Client Stats Dashboard**: 4 métricas clave
+  - Active Clients count
+  - Active Opportunities count
+  - Total Pipeline (suma de amounts)
+  - Weighted Pipeline (ajustado por probability)
+- **Client Cards**: Vista detallada por cliente con:
+  - Account Executive y Solutions Engineer
+  - Lista de oportunidades agrupadas
+  - Task count total
+  - Warning badges para overdue tasks
+- **Opportunity Details**: Información completa de cada oportunidad
+  - Stage con color coding (7 stages)
+  - Amount en USD
+  - Probability de cierre (%)
+  - Close date
+  - Task count y progress (X/Y done)
+  - Links a Org62 y Slack
+- **Navigation**: Nuevo tab "Clients" en navbar
+
+### 🎨 Improved
+- Stage color coding system (Prospecting → Closed Won/Lost)
+- Currency formatting (USD)
+- Percentage formatting
+- Responsive grid layouts para client cards
+
+### 📊 Data Model
+- Nuevo type `OpportunityStage` con 7 etapas
+- Campo `probability` agregado a Opportunity (0-100%)
+- Campo `amount` ahora es required
+- 4ta oportunidad agregada a mock data
+
+### 📚 Documentation
+- `CLIENTS_FEATURES.md` con propuestas detalladas de:
+  - Campos adicionales (Expected Revenue, Health Score, etc.)
+  - Métricas futuras (Win Rate, Avg Deal Size)
+  - UI/UX proposals (Pipeline View, Forecast View)
+  - Integraciones propuestas (Org62, Slack, Email)
+
+---
+
 ## [1.1.0] - 2026-06-12
 
 ### ✨ Added
