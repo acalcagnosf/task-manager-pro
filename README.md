@@ -77,31 +77,55 @@ task-manager-pro/
 │       └── index.ts           # TypeScript types
 ```
 
-## Current Features (Phase 1 - MVP)
+## Current Features (v1.1.0)
 
+### Core Features
 - ✅ Hero Dashboard with real-time statistics
 - ✅ Kanban Board with drag & drop
+- ✅ **Create new tasks** with form validation
+- ✅ **Edit existing tasks**
+- ✅ **Delete tasks** with confirmation
 - ✅ Task filtering by Client, Opportunity, Priority
 - ✅ Task detail modal with glassmorphism design
 - ✅ Milestones page with countdown
-- ✅ Comments system
+- ✅ Comments system (add, view, timestamp)
 - ✅ Warning system for overdue tasks
-- ✅ Mock data for testing
 - ✅ Responsive design
 - ✅ Clean, minimalist UI (light mode)
 
-## Future Enhancements (Phase 2)
+### Technical Features
+- ✅ **MongoDB models ready** (Mongoose schemas)
+- ✅ **Database connection utility** with caching
+- ✅ TypeScript strict mode
+- ✅ Zustand state management
+- ✅ Visual bug fixes in Kanban columns
 
+## Future Enhancements
+
+See [ROADMAP.md](./ROADMAP.md) for detailed version planning.
+
+### Version 2.0 - Backend & Persistence (Next)
+- [ ] API Routes for all CRUD operations
 - [ ] MongoDB integration for persistent data
+- [ ] Server-side rendering with real data
+- [ ] NextAuth.js authentication
+- [ ] Data migration from mock to DB
+
+### Version 3.0 - External Integrations
 - [ ] Org62 API integration for real client/opportunity data
-- [ ] Slack integration for channel links and notifications
+- [ ] Slack integration for notifications and channel links
 - [ ] Google Calendar integration for meeting sync
-- [ ] OAuth authentication
-- [ ] Create/Edit/Delete tasks UI
-- [ ] Advanced filtering and search
-- [ ] Export reports
+- [ ] Webhook endpoints for real-time sync
+
+### Version 4.0+ - Advanced Features
+- [ ] Advanced filtering and full-text search
+- [ ] Bulk operations
+- [ ] File attachments
+- [ ] Task dependencies
+- [ ] Analytics & reporting
 - [ ] Dark mode
-- [ ] Mobile app
+- [ ] Mobile app (React Native)
+- [ ] Real-time collaboration
 
 ## Design System
 
