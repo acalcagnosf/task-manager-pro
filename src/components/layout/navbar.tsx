@@ -10,6 +10,7 @@ export function Navbar() {
   const links = [
     { href: '/', label: 'Dashboard' },
     { href: '/board', label: 'Board' },
+    { href: '/clients', label: 'Clients' },
     { href: '/milestones', label: 'Milestones' },
   ];
 

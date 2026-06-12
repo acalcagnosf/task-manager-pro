@@ -12,13 +12,23 @@ export interface Client {
   updatedAt: Date;
 }
 
+export type OpportunityStage =
+  | 'Prospecting'
+  | 'Qualification'
+  | 'Discovery'
+  | 'Proposal'
+  | 'Negotiation'
+  | 'Closed Won'
+  | 'Closed Lost';
+
 export interface Opportunity {
   id: string;
   name: string;
   clientId: string;
-  stage: string;
+  stage: OpportunityStage;
   closeDate: Date;
-  amount?: number;
+  amount: number;
+  probability?: number; // 0-100
   slackChannel?: string;
   org62Link: string;
   createdAt: Date;

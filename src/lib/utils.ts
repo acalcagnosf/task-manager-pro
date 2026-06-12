@@ -78,3 +78,37 @@ export function getStatusEmoji(status: string): string {
       return '❓';
   }
 }
+
+export function getStageColor(stage: string): string {
+  switch (stage) {
+    case 'Prospecting':
+      return 'text-gray-700 bg-gray-100 border-gray-300';
+    case 'Qualification':
+      return 'text-blue-700 bg-blue-50 border-blue-300';
+    case 'Discovery':
+      return 'text-cyan-700 bg-cyan-50 border-cyan-300';
+    case 'Proposal':
+      return 'text-purple-700 bg-purple-50 border-purple-300';
+    case 'Negotiation':
+      return 'text-orange-700 bg-orange-50 border-orange-300';
+    case 'Closed Won':
+      return 'text-green-700 bg-green-50 border-green-300';
+    case 'Closed Lost':
+      return 'text-red-700 bg-red-50 border-red-300';
+    default:
+      return 'text-gray-700 bg-gray-100 border-gray-300';
+  }
+}
+
+export function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+export function formatPercentage(value: number): string {
+  return `${value}%`;
+}
